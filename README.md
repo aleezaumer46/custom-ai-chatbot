@@ -12,6 +12,10 @@ A conversational AI chatbot built using Google Gemini API and Streamlit.
 - Streamlit web interface
 - Clear chat option
 
+## 📸 Screenshot
+
+![Custom AI Chatbot](images/chatbot-demo.png)
+
 ## Technologies
 
 - Python
