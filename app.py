@@ -16,15 +16,14 @@ api_key = os.getenv("GOOGLE_API_KEY")
 st.write("API Key Loaded:", api_key is not None)
 
 if not api_key:
-    st.error("Gemini API Key not found. Please check your .env file.")
+    st.error("Gemini API Key not found.")
     st.stop()
 
 # Configure Gemini
 genai.configure(api_key=api_key)
 
 # Load Model
-model = genai.GenerativeModel("gemini-2.5-flash")
-# Streamlit UI
+model = genai.GenerativeModel("gemini-1.5-flash")# Streamlit UI
 st.title("🤖 Custom AI Chatbot")
 st.write("Powered by Google Gemini")
 
