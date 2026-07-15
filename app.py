@@ -58,12 +58,17 @@ if user_input:
     for msg in st.session_state.chat_history:
         prompt += f"{msg['role']}: {msg['content']}\n"
 
+    try:
     response = client.models.generate_content(
         model="gemini-2.5-flash",
         contents=prompt,
     )
 
     answer = response.text
+    
+    except Exception as e:
+    st.error(f"Error: {e}")
+    st.stop()
 
     with st.chat_message("assistant"):
         st.markdown(answer)
