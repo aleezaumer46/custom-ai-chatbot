@@ -1,5 +1,5 @@
 import streamlit as st
-from google import genai
+from groq import Groq
 from dotenv import load_dotenv
 import os
 
@@ -12,18 +12,19 @@ st.set_page_config(
 # Load Environment Variables
 load_dotenv()
 
-api_key = os.getenv("GOOGLE_API_KEY")
+api_key = os.getenv("GROQ_API_KEY")
 
 if not api_key:
-    st.error("Google API Key not found.")
+    st.error("Groq API Key not found.")
     st.stop()
 
-# Gemini Client
-client = genai.Client(api_key=api_key)
+# Groq Client
+client = Groq(api_key=api_key)
+
 
 # UI
 st.title("🤖 Custom AI Chatbot")
-st.write("Powered by Google Gemini")
+st.write("Powered by Groq + Llama")
 
 
 # Initialize Chat History
@@ -49,10 +50,8 @@ user_input = st.chat_input("Type your message...")
 
 if user_input:
 
-    # User message
     with st.chat_message("user"):
         st.markdown(user_input)
-
 
     st.session_state.chat_history.append({
         "role": "user",
@@ -60,29 +59,29 @@ if user_input:
     })
 
 
-    # Create Prompt
     prompt = ""
 
     for msg in st.session_state.chat_history:
         prompt += f"{msg['role']}: {msg['content']}\n"
 
 
-    # Gemini Response
     try:
-
-        response = client.models.generate_content(
-            model="gemini-2.0-flash",
-            contents=prompt
+        response = client.chat.completions.create(
+            model="llama-3.1-8b-instant",
+            messages=[
+                {
+                    "role": "user",
+                    "content": prompt
+                }
+            ]
         )
 
-        answer = response.text
-
+        answer = response.choices[0].message.content
 
     except Exception as e:
         answer = f"Error: {e}"
 
 
-    # Assistant Message
     with st.chat_message("assistant"):
         st.markdown(answer)
 
