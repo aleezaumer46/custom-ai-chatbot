@@ -11,7 +11,9 @@ st.set_page_config(
 # Load Environment Variables
 load_dotenv()
 
-api_key = os.getenv("Google_API_KEY")
+api_key = os.getenv("GOOGLE_API_KEY")
+
+st.write("API Key Loaded:", api_key is not None)
 
 if not api_key:
     st.error("Gemini API Key not found. Please check your .env file.")
