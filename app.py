@@ -23,8 +23,7 @@ if not api_key:
 genai.configure(api_key=api_key)
 
 # Load Model
-model = genai.GenerativeModel("gemini-flash-latest")
-
+model = genai.GenerativeModel("gemini-2.5-flash")
 # Streamlit UI
 st.title("🤖 Custom AI Chatbot")
 st.write("Powered by Google Gemini")
