@@ -1,153 +1,94 @@
-# 🤖 Custom AI Chatbot using Groq + Llama
+# 🤖 Custom AI Chatbot (Groq + Llama)
 
-## 📌 Project Overview
+![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-App-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)
+![Groq](https://img.shields.io/badge/Groq-Llama_3.1%2F3.3-F55036?style=flat-square)
+![Pytest](https://img.shields.io/badge/Tests-Pytest_Passing-22C55E?style=flat-square&logo=pytest&logoColor=white)
 
-This project is a **Generative AI Chatbot** built using **Python, Streamlit, and Groq API**.
-The chatbot uses the **Llama language model** to generate human-like responses and provides an interactive chat experience through a web interface.
+A conversational Generative AI chatbot built with **Python**, **Streamlit**, and the **Groq API**, featuring structured multi-turn conversation memory, customizable system personas, model switching, and temperature control.
 
-This project demonstrates the integration of Large Language Models (LLMs), API handling, environment variables, and AI application deployment.
+---
+
+## 📸 Screenshots
+
+### Live Chat Interface & Sidebar Controls
+![Custom AI Chatbot UI](images/chatbot-ui.png)
+
+### Multi-Turn Conversation Demo
+![Custom AI Chatbot Conversation Demo](images/chatbot-demo.png)
 
 ---
 
 ## ✨ Features
 
-* 🤖 AI-powered conversational chatbot
-* ⚡ Fast responses using Groq API
-* 🧠 Llama 3.1 language model integration
-* 💬 Real-time chat interaction
-* 📝 Maintains chat history during the session
-* 🗑️ Clear chat functionality
-* 🌐 Deployed using Streamlit Cloud
-* 🔐 Secure API key management using environment variables
-
----
-
-## 🛠️ Technologies Used
-
-* **Python**
-* **Streamlit**
-* **Groq API**
-* **Llama 3.1 Model**
-* **python-dotenv**
-* **Git & GitHub**
+- **Fast LLM Inference via Groq:** Supports `llama-3.1-8b-instant`, `llama-3.3-70b-versatile`, and `qwen/qwen3-32b`.
+- **Structured Multi-Turn Memory:** Preserves conversation context across turns using proper `system`, `user`, and `assistant` message roles.
+- **Customizable System Persona & Temperature:** Adjust assistant behavior and creativity in real time from the sidebar.
+- **Flexible Key Configuration:** Reads `GROQ_API_KEY` from `.env` or allows secure input directly in the sidebar.
+- **Session Controls:** One-click Clear Chat reset.
 
 ---
 
 ## 📂 Project Structure
 
-```
+```text
 custom-ai-chatbot/
-│
-├── app.py                 # Main Streamlit application
+├── app.py                 # Main Streamlit chatbot application
+├── tests/
+│   └── test_chatbot.py    # Unit tests for message formatting
+├── images/
+│   ├── chatbot-ui.png     # Live Streamlit UI screenshot
+│   └── chatbot-demo.png   # Multi-turn conversation screenshot
+├── pytest.ini             # Pytest configuration
 ├── requirements.txt       # Project dependencies
-├── README.md              # Project documentation
-├── .env.example           # Sample environment variables file
+├── .env.example           # Sample environment variables
 ├── .gitignore             # Ignored files
-├── images/                # Project screenshots
-└── check_models.py        # Model checking script
+└── README.md              # Documentation
 ```
 
 ---
 
 ## ⚙️ Installation & Setup
 
-### 1. Clone the Repository
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/aleezaumer46/custom-ai-chatbot.git
+   cd custom-ai-chatbot
+   ```
 
-```bash
-git clone https://github.com/AleezaUmer/custom-ai-chatbot.git
-```
+2. **Create and activate a virtual environment:**
+   ```powershell
+   python -m venv .venv
+   .venv\Scripts\Activate.ps1
+   ```
 
-### 2. Navigate to Project Folder
+3. **Install dependencies:**
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-```bash
-cd custom-ai-chatbot
-```
+4. **Configure your Groq API key:**
+   ```bash
+   copy .env.example .env
+   ```
+   Set `GROQ_API_KEY=your_groq_api_key_here` in `.env` (or enter it in the sidebar when running).
 
-### 3. Create Virtual Environment
-
-```bash
-python -m venv venv
-```
-
-Activate virtual environment:
-
-**Windows:**
-
-```bash
-venv\Scripts\activate
-```
-
----
-
-### 4. Install Dependencies
-
-```bash
-pip install -r requirements.txt
-```
+5. **Run the application:**
+   ```bash
+   streamlit run app.py
+   ```
 
 ---
 
-### 5. Setup API Key
-
-Create a `.env` file in the project folder:
-
-```
-GROQ_API_KEY=your_api_key_here
-```
-
-Replace `your_api_key_here` with your actual Groq API key.
-
----
-
-## ▶️ Run the Application
-
-Start the Streamlit application:
+## 🧪 Running Tests
 
 ```bash
-streamlit run app.py
+pytest -v
 ```
-
-The chatbot will open in your browser.
-
----
-
-## 🖼️ Screenshot
-
-![Custom AI Chatbot Screenshot](images/chatbot.png)
-
----
-
-## 🔐 Security
-
-* API keys are stored using environment variables.
-* Sensitive files like `.env` are ignored using `.gitignore`.
-* No API keys are uploaded to GitHub.
-
----
-
-## 🚀 Future Improvements
-
-* Add conversation memory using a database
-* Add voice input/output support
-* Add document upload and question-answering feature
-* Improve chatbot UI design
-* Add multiple AI model selection
 
 ---
 
 ## 👩‍💻 Author
 
-**Aleeza Umer**
-
-BSAI Student | Artificial Intelligence & Machine Learning Enthusiast
-
-GitHub:
-https://github.com/AleezaUmer
-
----
-
-## ⭐ Acknowledgements
-
-* Groq API
-* Llama Language Model
-* Streamlit Community
+**Aleeza Umer** — BSAI Student | AI & Machine Learning Enthusiast  
+GitHub: [@aleezaumer46](https://github.com/aleezaumer46)
