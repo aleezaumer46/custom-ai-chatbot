@@ -17,7 +17,11 @@ def test_build_chat_messages_includes_system_and_history():
 
 
 def test_build_chat_messages_skips_empty_entries():
-    history = [{"role": "user", "content": ""}, {"role": "user", "content": "Test"}]
+    history = [
+        {"role": "user", "content": ""},
+        {"role": "invalid", "content": "Ignored"},
+        {"role": "user", "content": "Test"},
+    ]
     msgs = build_chat_messages(history, "")
     assert msgs == [{"role": "user", "content": "Test"}]
 
