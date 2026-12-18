@@ -26,7 +26,10 @@ def test_build_chat_messages_skips_empty_entries():
     assert msgs == [{"role": "user", "content": "Test"}]
 
 
-def test_streamlit_chat_renders_and_handles_missing_key():
+def test_streamlit_chat_renders_and_handles_missing_key(monkeypatch):
+    monkeypatch.setattr("dotenv.load_dotenv", lambda *args, **kwargs: False)
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
+
     at = AppTest.from_file("app.py").run(timeout=15)
     assert not at.exception
 
